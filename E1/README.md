@@ -26,7 +26,7 @@ E1/
 │   ├── tabelas/                                tabelas finais do relatório (csv)
 │   └── figuras/                                figuras finais do relatório (png)
 ├── docs/
-│   ├── relatorio_programas_E1.pdf              relatório completo dos programas (formato ABNT)
+│   ├── relatorio_programas_E1.pdf              relatório completo dos programas
 │   └── levantamentos/
 │       ├── levantamento_SGB-1123_Relatorio_parte1_pag1-170.pdf    relatório do levantamento aerogravimétrico Carajás (SGB/CPRM, 2015), páginas 1 a 170
 │       ├── levantamento_SGB-1123_Relatorio_parte2_pag171-245.pdf  idem, páginas 171 a 245 (dividido por causa do limite de 25 MB do envio pelo navegador)
