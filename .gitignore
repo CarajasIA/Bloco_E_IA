@@ -51,3 +51,30 @@ data/synthetic/*
 results/figures/*
 results/tables/*
 results/models/*
+
+# =========================
+# Bloco E3
+# =========================
+# ambiente e caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# arquivos compactados e dados grandes dos blocos E1/E2 (lidos pelo notebook 06, não versionados)
+*.zip
+!docs/fontes_latex_relatorio_E3.zip
+files/e3_simpeg_pacote/e3/venv/
+files/e3_simpeg_pacote/e3/programa_v8/
+files/e3_simpeg_pacote/e3/entregas_E2_nao_supervisionado/
+# caches gerados pelos notebooks
+cache0*/
+data_mt*/
+dados/
+files/
+programa_v8/
+entregas_E2_nao_supervisionado/
+# chaves e credenciais
+key_git.txt
+*key*.txt
+*.token
