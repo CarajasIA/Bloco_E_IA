@@ -80,4 +80,4 @@ Ambiente: conda `geo` (Python 3.11 com numpy, scipy, scikit-learn 1.9, xgboost 3
 - Variograma: o alcance de ~78 km vem do E2 e não foi recalculado aqui.
 
 ## Resultados
-Ver `RESULTADOS.md` (resumo) e `MODIFICACOES.md` (o que mudou, por quê e próximos passos até a publicação).
+Ver `RESULTADOS.md` (resumo) e `MODIFICACOES.md`.
