@@ -1,0 +1,8 @@
+# Versões com que eu rodei a versão final (Python 3.11, ambiente conda "geo")
+numpy>=2.4
+scipy>=1.17
+pandas>=3.1
+scikit-learn>=1.9
+umap-learn>=0.6
+matplotlib>=3.11
+jupyter
