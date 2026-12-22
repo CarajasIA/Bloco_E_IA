@@ -12,7 +12,7 @@ Pasta única com os dados processados, um pipeline reprodutível e os resultados
 | `dados/grade_recorte/` | Grades de 125 m extraídas de `programa_v8.zip` (saídas do Notebook 1 do E1): `area_estudo.npz`, `atributos_125m.npz`, `atributos_tratados_125m.npz`, `bouguer_residual_125m.npz`, `rotulos_125m.npz`, `dobras_blocos.npz` (partição antiga do E1, só para consulta). |
 | `dados/geologia/` | Mapa geológico 1:1M do SGB recortado na área (`geologia_1M_recortada.*`, campo `grupo_lito` com as 9 classes + OUTRAS). |
 | `dados/MANIFESTO.csv` | Nome, tamanho, SHA-256 e origem de cada arquivo de dados. |
-| `referencia/` | Cópias, só para consulta, dos notebooks originais: E1 v2 (hold-out 80/20), E1 v1 (5 folds, com `pipeline_carajas.py`), E2 finais (`E2_preparo`, `E2_supervisionado_final`, `E2_nao_supervisionado_final`) e os relatórios `.txt` do E1. |
+| `originais/` | Cópias, só para consulta, dos notebooks originais: E1 v2 (hold-out 80/20), E1 v1 (5 folds, com `pipeline_carajas.py`), E2 finais (`E2_preparo`, `E2_supervisionado_final`, `E2_nao_supervisionado_final`) e os relatórios `.txt` do E1. |
 | `pipeline/` | `config.yaml` (todos os parâmetros), `run.py` (etapas selecionáveis), pacote `carajas/` (um módulo por etapa) e `extras/extensao_levantamentos.py`. |
 | `00_executar_tudo.ipynb` | Notebook que chama `pipeline/run.py` etapa por etapa e mostra cada relatório e as figuras. |
 | `notebooks/colab_cnn_completa.ipynb` | CNN completa (janela 63, 100 mil células, 40 épocas) no Google Colab com GPU. |
