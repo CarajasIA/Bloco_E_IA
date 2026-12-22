@@ -1,6 +1,6 @@
 # Avaliação Tópicos de IA · mapeamento litológico preditivo em Carajás
 
-> **Nesta cópia do repositório:** o pipeline está em `pipeline/` (versão final, gama em asinh) e `resultados/` traz só os relatórios `NN_*.txt`, a `tabela_resultados.csv` e as `figuras/`. As pastas `dados/` (grades de 125 m, cerca de 345 MB) e `referencia/` (notebooks originais do E1 e do E2) e os GeoTIFFs não sobem para o GitHub por tamanho; para rodar, coloque as grades em `dados/grade_recorte/` e `dados/geologia/` conforme `dados/MANIFESTO.csv` e a tabela abaixo.
+> **Nesta cópia do repositório:** o pipeline está em `pipeline/` (versão final, gama em asinh) e `resultados/` traz só os relatórios `NN_*.txt`, a `tabela_resultados.csv` e as `figuras/`. As pastas `dados/` (grades de 125 m, cerca de 345 MB) e `originais/` (notebooks originais E1 e E2); para rodar, coloque as grades em `dados/grade_recorte/` e `dados/geologia/` conforme `dados/MANIFESTO.csv` e a tabela abaixo.
 
 
 Pasta única com os dados processados, um pipeline reprodutível e os resultados que unem o trabalho E1 (supervisionado) e o E2 (não supervisionado e supervisionado) num **mesmo protocolo**. Nenhum arquivo fora desta pasta foi alterado.
