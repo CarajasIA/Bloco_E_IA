@@ -1,0 +1,35 @@
+ETAPA 13 · INCERTEZA: ENSEMBLE DE 5 SEMENTES DO XGBOOST (CV espacial, blocos de 20 km)
+Cada membro: outra semente do XGBoost e outra amostra de treino de 100,000 células no mesmo conjunto de treino do fold.
+
+F1 macro dos membros (média dos folds): 0.508, 0.514, 0.511, 0.510, 0.513 | ensemble 0.515 ± 0.050
+Desvio entre membros (prob. da classe prevista): mediana 0.050, p90 0.128 | células em que algum membro discorda do ensemble: 19.9%
+Correlação entropia × desvio entre membros: 0.74
+
+QUÃO BEM A INCERTEZA SEPARA ERROS DE ACERTOS (AUROC; 0,5 = nada, 1 = perfeito)
+   entropia do ensemble 0.738 | desvio entre membros 0.710 | discordância de voto 0.597
+
+TAXA DE ERRO POR DECIL DE ENTROPIA
+decil   H de  H até   erro desvio méd.
+    1  0.000  0.023  0.076       0.001
+    2  0.023  0.060  0.135       0.006
+    3  0.060  0.121  0.218       0.016
+    4  0.121  0.192  0.303       0.033
+    5  0.192  0.265  0.375       0.055
+    6  0.265  0.327  0.429       0.080
+    7  0.327  0.388  0.484       0.093
+    8  0.388  0.464  0.552       0.099
+    9  0.464  0.555  0.614       0.103
+   10  0.555  0.908  0.698       0.098
+
+ENTROPIA, DESVIO E ERRO POR DISTÂNCIA AO CONTATO GEOLÓGICO (mapa 1:1M)
+  faixa (km)   células   erro  H média  desvio  AUROC H
+    0 – 0.25     64,549  0.622    0.360   0.073    0.584
+ 0.25 – 0.5      62,027  0.585    0.358   0.073    0.610
+  0.5 – 1       104,422  0.535    0.347   0.071    0.646
+    1 – 2       161,281  0.459    0.319   0.066    0.683
+    2 – 4       209,772  0.379    0.271   0.058    0.730
+    4 – inf     370,376  0.248    0.207   0.047    0.794
+
+Leitura: a entropia sobe perto dos contatos, onde o erro também sobe; parte desse erro é a generalização do mapa 1:1M
+(contatos traçados com precisão de quilômetros), não erro da geofísica. O desvio entre membros mede só a incerteza
+do modelo (epistêmica), que é pequena quando os membros veem dados parecidos; a entropia inclui a sobreposição das classes.

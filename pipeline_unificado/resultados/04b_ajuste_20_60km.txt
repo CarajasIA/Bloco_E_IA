@@ -1,0 +1,15 @@
+ETAPA 04b · AJUSTE ANINHADO DE HIPERPARÂMETROS (busca aleatória; fold externo nunca usado na escolha)
+20 configurações por modelo | treino interno 50,000 células | validação interna 50,000 células | 1 fold(s) interno(s) por fold externo | faixa 4.00 km
+
+RF | blocos 20 km | fold externo 0: F1 interno da melhor = 0.463 (mediana das configs 0.438) | {"max_features": 0.2, "min_samples_leaf": 11, "max_depth": 15}
+RF | blocos 20 km | fold externo 1: F1 interno da melhor = 0.460 (mediana das configs 0.427) | {"max_features": 0.5, "min_samples_leaf": 4, "max_depth": 30}
+RF | blocos 20 km | fold externo 2: F1 interno da melhor = 0.521 (mediana das configs 0.467) | {"max_features": "log2", "min_samples_leaf": 4, "max_depth": 15}
+RF | blocos 20 km | fold externo 3: F1 interno da melhor = 0.446 (mediana das configs 0.423) | {"max_features": "log2", "min_samples_leaf": 41, "max_depth": null}
+RF | blocos 20 km | fold externo 4: F1 interno da melhor = 0.455 (mediana das configs 0.432) | {"max_features": 0.2, "min_samples_leaf": 11, "max_depth": 15}
+
+RF | blocos 60 km | fold externo 0: F1 interno da melhor = 0.317 (mediana das configs 0.300) | {"max_features": 0.5, "min_samples_leaf": 4, "max_depth": 30}
+RF | blocos 60 km | fold externo 1: F1 interno da melhor = 0.285 (mediana das configs 0.272) | {"max_features": 0.2, "min_samples_leaf": 11, "max_depth": 15}
+RF | blocos 60 km | fold externo 2: F1 interno da melhor = 0.286 (mediana das configs 0.260) | {"max_features": "log2", "min_samples_leaf": 183, "max_depth": 20}
+RF | blocos 60 km | fold externo 3: F1 interno da melhor = 0.315 (mediana das configs 0.288) | {"max_features": "log2", "min_samples_leaf": 4, "max_depth": 15}
+RF | blocos 60 km | fold externo 4: F1 interno da melhor = 0.311 (mediana das configs 0.289) | {"max_features": "log2", "min_samples_leaf": 54, "max_depth": null}
+

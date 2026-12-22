@@ -1,0 +1,9 @@
+ETAPA 07 · MAPA OOF (XGB, blocos 20 km)
+Células previstas (toda a área, medidas e interpoladas): 3,909,363
+Células rotuladas previstas: 3,889,123 | concordância com o mapa 1:1M: 60.8%
+Discordância confiante (previsto ≠ rótulo e entropia normalizada < 0.35): 718,929 células (18.5% das rotuladas; 179,819 em células com medida direta)
+Entropia normalizada média: 0.265
+
+Arquivos: 07_mapa_*.tif (banda 1 = classe prevista 0–8, banda 2 = discordância: 0 concorda, 1 discorda incerto, 2 discorda confiante) e
+07_incerteza_*.tif (banda 1 = probabilidade máxima, banda 2 = entropia normalizada). CRS EPSG:31982 (SIRGAS 2000 / UTM 22S).
+Atenção: as probabilidades vêm de um modelo com pesos de classe balanceados e não calibrado; use-as para ordenar a confiança.

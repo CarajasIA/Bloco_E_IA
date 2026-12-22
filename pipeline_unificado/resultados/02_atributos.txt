@@ -1,0 +1,5 @@
+ETAPA 02 · ATRIBUTOS
+Atributos da célula (8): Kperc, eU, eTh, MAGIGRF, log10(ASA), BOUG, GBOUG, BOUGRES
+Contexto: média e desvio de Kperc, eU, eTh, MAGIGRF, ASA em janelas [5, 17, 31, 63] células (40 colunas) | total 48 colunas
+Incluir células interpoladas: False | amostras: 972,427 (medidas 972,427, interpoladas 0)
+Faixa de exclusão usada na partição: 4.00 km (= max(4.0 km, raio da maior janela))

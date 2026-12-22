@@ -1,0 +1,14 @@
+ETAPA 06 · CALIBRAÇÃO (XGB; isotônica um-contra-todos ajustada num fold interno)
+
+blocos 20 km | fold 0 (calibração no fold 1): ECE 0.206 → 0.033 | Brier 0.638 → 0.569 | F1 macro 0.457 → 0.449
+blocos 20 km | fold 1 (calibração no fold 2): ECE 0.238 → 0.024 | Brier 0.665 → 0.569 | F1 macro 0.477 → 0.461
+blocos 20 km | fold 2 (calibração no fold 3): ECE 0.169 → 0.020 | Brier 0.551 → 0.507 | F1 macro 0.542 → 0.540
+blocos 20 km | fold 3 (calibração no fold 4): ECE 0.258 → 0.082 | Brier 0.687 → 0.619 | F1 macro 0.507 → 0.473
+blocos 20 km | fold 4 (calibração no fold 0): ECE 0.271 → 0.098 | Brier 0.694 → 0.601 | F1 macro 0.406 → 0.394
+   ece_antes        0.228 ± 0.041
+   ece_depois       0.051 ± 0.036
+   brier_antes      0.647 ± 0.058
+   brier_depois     0.573 ± 0.042
+   f1_macro_antes   0.478 ± 0.051
+   f1_macro_depois  0.464 ± 0.052
+

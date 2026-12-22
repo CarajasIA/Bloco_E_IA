@@ -1,0 +1,8 @@
+ETAPA 12 · DOMÍNIOS DO E2 (GMM K=9 nos 23 atributos do E2, ajustado só no treino de cada fold) COMO ATRIBUTO EXTRA DO XGBOOST
+Comparação pareada por fold contra o XGBoost sem domínios (etapa 04): mesmos folds, mesma amostra de treino.
+
+bloco             XGB       XGB + GMM  Δ médio folds Δ>0   Δ por fold
+   20   0.512 ± 0.051   0.512 ± 0.057   -0.000     2/5   +0.001 -0.004 -0.001 +0.011 -0.007
+   60   0.332 ± 0.022   0.333 ± 0.013   +0.001     2/5   -0.015 -0.008 -0.001 +0.012 +0.017
+
+Os mesmos números (F1, acurácia balanceada, F1 por classe) aparecem na etapa 05 como modelo XGB_GMM.

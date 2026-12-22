@@ -1,0 +1,49 @@
+ETAPA 11 · SHAP POR CLASSE (XGBoost com geofísica, CV espacial de 20 km; TreeSHAP exato, pred_contribs)
+5 folds × até 20,000 células de TESTE explicadas por fold; importância = média de |SHAP_c| nas células da classe c.
+Valores em % da soma da classe. Sentido (entre parênteses) = Spearman entre o valor na célula e o SHAP_c do atributo.
+
+1. POR ATRIBUTO (célula + média e desvio nas 4 janelas)
+classe                        Kperc             eU            eTh        MAGIGRF            ASA           BOUG          GBOUG        BOUGRES
+VUL_IRIRI             16.7% (-0.25)  11.8% (-0.21)  31.0% (+0.79)  10.5% (+0.18)   8.4% (+0.55)   9.6% (-0.52)   2.8% (-0.65)   9.2% (+0.65)
+VUL_SOBREIRO          19.3% (-0.73)   8.6% (+0.23)  20.0% (-0.79)  11.7% (-0.37)  21.6% (+0.43)   8.2% (-0.54)   4.9% (-0.71)   5.7% (-0.35)
+GRAN_TIPO_A           29.5% (+0.69)  11.5% (+0.19)  21.3% (+0.82)  12.1% (+0.07)   7.0% (+0.56)  10.5% (+0.75)   2.4% (-0.69)   5.6% (-0.83)
+GRANITOIDES_PP        24.4% (-0.71)  14.8% (-0.38)  13.3% (+0.67)  12.8% (-0.21)   8.8% (-0.14)  14.0% (-0.87)   4.0% (-0.52)   7.9% (+0.81)
+COB_SILICICLASTICA    18.3% (+0.62)  35.2% (-0.65)  15.0% (+0.37)  11.3% (-0.26)   7.3% (-0.43)   7.1% (-0.45)   2.7% (-0.00)   3.2% (+0.19)
+METASSED_PP           12.8% (+0.45)  13.9% (+0.43)  12.3% (-0.24)  13.1% (+0.38)  21.7% (-0.54)  19.2% (+0.78)   2.8% (-0.15)   4.1% (-0.66)
+EMBASAMENTO_ARQ       24.5% (-0.50)  11.2% (+0.49)  17.5% (-0.70)  13.1% (+0.06)  14.8% (-0.58)   7.1% (+0.66)   3.8% (+0.72)   8.0% (-0.79)
+AQUIRI                14.3% (+0.55)  14.8% (+0.26)  11.6% (-0.69)  19.7% (+0.53)   9.7% (+0.32)  13.8% (+0.88)   6.8% (+0.84)   9.2% (-0.21)
+SUPRACRUSTAIS_ARQ     17.5% (+0.25)  10.5% (+0.02)  18.5% (-0.65)  14.3% (+0.00)  17.3% (-0.22)  12.4% (-0.51)   4.0% (+0.81)   5.5% (+0.23)
+
+2. POR ESCALA (todas as variáveis daquela escala; a 'célula' inclui os 3 canais de gravimetria, que não têm janela)
+classe                 célula        5       17       31       63
+VUL_IRIRI               22.4%     2.6%     5.4%    13.5%    56.0%
+VUL_SOBREIRO            19.8%     4.0%     6.3%    15.6%    54.3%
+GRAN_TIPO_A             19.8%     4.1%    17.6%    21.0%    37.5%
+GRANITOIDES_PP          27.3%     2.7%     6.2%    16.2%    47.6%
+COB_SILICICLASTICA      14.7%     6.3%    10.3%    19.5%    49.3%
+METASSED_PP             28.4%     6.0%     8.6%    16.3%    40.7%
+EMBASAMENTO_ARQ         19.7%     3.2%     7.9%    13.8%    55.3%
+AQUIRI                  31.1%     2.8%     5.8%    13.6%    46.6%
+SUPRACRUSTAIS_ARQ       23.4%     4.4%     7.7%    14.2%    50.2%
+
+3. POR FONTE (gama: K, eU, eTh; magnetometria: MAGIGRF, ASA; gravimetria: BOUG, GBOUG, BOUGRES)
+VUL_IRIRI            gamma 59.6% | magnetic 18.9% | gravity 21.6%
+VUL_SOBREIRO         gamma 47.9% | magnetic 33.3% | gravity 18.7%
+GRAN_TIPO_A          gamma 62.4% | magnetic 19.1% | gravity 18.5%
+GRANITOIDES_PP       gamma 52.5% | magnetic 21.5% | gravity 25.9%
+COB_SILICICLASTICA   gamma 68.5% | magnetic 18.6% | gravity 12.9%
+METASSED_PP          gamma 39.1% | magnetic 34.8% | gravity 26.1%
+EMBASAMENTO_ARQ      gamma 53.3% | magnetic 27.9% | gravity 18.8%
+AQUIRI               gamma 40.7% | magnetic 29.4% | gravity 29.9%
+SUPRACRUSTAIS_ARQ    gamma 46.5% | magnetic 31.5% | gravity 21.9%
+
+4. ATRIBUTO DOMINANTE POR CLASSE (sentido: + = valor alto favorece a classe; − = valor baixo favorece)
+VUL_IRIRI            eTh 31% (+); Kperc 17% (−); eU 12% (−)
+VUL_SOBREIRO         ASA 22% (+); eTh 20% (−); Kperc 19% (−)
+GRAN_TIPO_A          Kperc 30% (+); eTh 21% (+); MAGIGRF 12% (+)
+GRANITOIDES_PP       Kperc 24% (−); eU 15% (−); BOUG 14% (−)
+COB_SILICICLASTICA   eU 35% (−); Kperc 18% (+); eTh 15% (+)
+METASSED_PP          ASA 22% (−); BOUG 19% (+); eU 14% (+)
+EMBASAMENTO_ARQ      Kperc 25% (−); eTh 18% (−); ASA 15% (−)
+AQUIRI               MAGIGRF 20% (+); eU 15% (+); Kperc 14% (+)
+SUPRACRUSTAIS_ARQ    eTh 18% (−); Kperc 18% (+); ASA 17% (−)

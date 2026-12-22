@@ -1,0 +1,11 @@
+ETAPA 10 · DIVISÃO ALEATÓRIA × CV ESPACIAL (ganho ilusório)
+Aleatória: StratifiedKFold k=5 (cada repetição = 80% treino / 20% teste, estratificada por classe), sem faixa de exclusão;
+treino de 100,000 células sorteadas nos 80% (o vizinho mais próximo usa todos os 80%). Partição em cache/folds_aleatoria.npz.
+
+modelo          aleatória           20 km           40 km           60 km           80 km   ganho ilusório (aleatória − bloco)
+RF          0.946 ± 0.001               –               –               –               –   
+XGB         0.954 ± 0.001               –               –               –               –   
+VIZINHO     0.988 ± 0.000               –               –               –               –   
+
+Leitura: com a divisão aleatória, vizinhas quase idênticas da mesma unidade caem no treino e no teste; o F1 mede
+interpolação, não generalização para áreas novas. O vizinho mais próximo (sem geofísica) mostra o caso extremo.

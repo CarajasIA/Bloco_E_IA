@@ -1,0 +1,20 @@
+# Ambiente usado nas rodadas de 16/12/2026 (conda "geo", Python 3.11). Versões mínimas testadas.
+numpy>=2.4
+scipy>=1.17
+scikit-learn>=1.9
+xgboost>=3.2
+pandas>=3.1
+geopandas>=1.2
+shapely>=2.2
+pyproj>=3.7
+rasterio>=1.4
+matplotlib>=3.11
+pyyaml>=6.0
+# CNN (etapa 04c). Para CPU: pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.15
+# notebooks
+nbformat>=5.11
+jupyter
+# opcionais (notebooks de referência do E1/E2: UMAP e gráficos SHAP; o pipeline usa o TreeSHAP do próprio XGBoost)
+umap-learn>=0.5
+shap>=0.51

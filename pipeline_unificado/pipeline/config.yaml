@@ -1,0 +1,86 @@
+# Versão final (19/12/2026): gama em asinh, como no E2. Resultados em resultados/.
+# Configuração única do pipeline (Carajás, grade 125 m, EPSG:31982).
+# Caminhos relativos a esta pasta (pipeline_unificado).
+
+caminhos:
+  grade: dados/grade_recorte
+  geologia: dados/geologia/geologia_1M_recortada.shp
+  resultados: resultados
+  cache: resultados/cache
+
+semente: 42
+
+dados:
+  gama: asinh                        # 19/12: gama sem o corte do E1, suavizado e em asinh (igual ao E2 final)
+  usar_atributos_tratados: true      # E1: atributos_tratados_125m.npz (picos tratados no Notebook 1, etapa 4c)
+  campo_classe: grupo_lito
+  classes: [VUL_IRIRI, VUL_SOBREIRO, GRAN_TIPO_A, GRANITOIDES_PP, COB_SILICICLASTICA,
+            METASSED_PP, EMBASAMENTO_ARQ, AQUIRI, SUPRACRUSTAIS_ARQ]
+  ignorar: [OUTRAS]                  # aluviões e Suíte Cateté: fora dos rótulos
+  rasterizar_do_shapefile: true      # re-rasteriza (centro da célula) e confere com rotulos_125m.npz
+
+atributos:
+  celula: [Kperc, eU, eTh, MAGIGRF, ASA, BOUG, GBOUG, BOUGRES]   # 8 do E1 v2 (CTCOR e TILT retirados)
+  log10: [ASA]
+  sigma_bouguer_residual_km: 20
+  contexto: [Kperc, eU, eTh, MAGIGRF, ASA]   # média e desvio em janelas
+  janelas: [5, 17, 31, 63]                   # células de 125 m (0,6 a 7,9 km)
+  incluir_interpoladas: false                # true: usa também células interpoladas (E2); métricas separadas
+
+particao:
+  k_folds: 5
+  blocos_km: [20, 40, 60, 80]
+  buffer_min_km: 4.0                         # faixa = max(4 km, raio da maior janela)
+  sorteios: 300                              # melhor de 300 (equilíbrio de classes, como no E1)
+
+modelos:
+  n_treino: 100000                           # E1: 400 mil não muda o F1
+  n_teste_max: null                          # null = todas as células do fold de teste
+  RF: {n_estimators: 150, min_samples_leaf: 5, class_weight: balanced_subsample}
+  XGB: {n_estimators: 300, max_depth: 6, learning_rate: 0.1, subsample: 0.8, colsample_bytree: 0.8}
+  LOGIT: {max_iter: 300}
+  # CNN (etapa 04c). Versão reduzida para CPU; a completa (Colab, GPU) usa patch 63, n_treino 100000,
+  # epocas_max 40, paciencia 5 (notebooks/colab_cnn_completa.ipynb). folds: null = todos (com corte por tempo).
+  CNN: {ativa: true, patch: 63, n_treino: 30000, n_validacao: 10000, epocas_max: 10, paciencia: 3,
+        lr: 0.001, dropout: 0.3, folds: null, limite_horas: 6.0}
+
+ajuste:                                      # etapa 04b (busca aleatória aninhada)
+  n_configs: 20
+  n_treino_interno: 50000
+  n_validacao_interna: 50000
+  folds_internos: 1                          # quantos dos folds de treino servem, um de cada vez, de validação interna
+  xgb_n_estimators_max: 1000
+  xgb_parada_antecipada: 50
+
+avaliacao:
+  distancia_contato_km: 1.0
+
+calibracao:
+  ece_bins: 15
+
+mapa:
+  modelo: XGB
+  bloco_km: 20
+  entropia_baixa: 0.35                       # entropia normalizada (0–1) abaixo da qual a previsão é "confiante"
+
+aleatoria:                                   # etapa 10 (divisão aleatória 80/20 estratificada, 5 repetições)
+  modelos: [RF, XGB, VIZINHO]
+
+shap:                                        # etapa 11
+  bloco_km: 20
+  n_explicar: 20000                          # células de teste explicadas por fold
+
+dominios_e2:                                 # etapa 12 (GMM do E2 como atributo do XGBoost)
+  blocos_km: [20, 60]
+  atributos_e2: e2_nuvem/e2asinh/atributos_asinh.npz   # X23 do E2 final
+  K: 9
+
+incerteza:                                   # etapa 13
+  bloco_km: 20
+  n_membros: 5
+
+nao_supervisionado:
+  K: 7
+  n_ajuste: 200000
+  n_deslocamentos: 50
+  deslocamento_km: [20, 60]

@@ -1,0 +1,9 @@
+ETAPA 08 · NÃO SUPERVISIONADO (K = 7; atributos = os 48 do supervisionado, padronizados)
+Modelo nulo: 50 deslocamentos do mapa de agrupamentos de 20–60 km (direção aleatória); ARI/NMI na sobreposição.
+
+método         ARI   ARI nulo (média ± dp)      p    NMI   NMI nulo (média ± dp)      p
+KMEANS       0.140        0.067 ±  0.016  0.020  0.178        0.085 ±  0.008  0.020
+GMM          0.084        0.048 ±  0.022  0.020  0.105        0.056 ±  0.009  0.020
+POSICAO_XY   0.200        0.186 ±  0.018  0.235  0.332        0.312 ±  0.017  0.137
+
+p = (1 + nº de deslocamentos com valor ≥ observado) / (1 + nº de deslocamentos). POSICAO_XY = piso de posição (sem geofísica).
