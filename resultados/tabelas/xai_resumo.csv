@@ -1,0 +1,4 @@
+,correlação com o mapa físico,correlação com a CNN treinada,fração da fase (média nas prof. dentro da DOI)
+CNN,0.7680665537593748,1.0,0.4412348587702866
+CNN + física,0.7542523632653664,0.9751172731840779,0.43342873107723884
+CNN com pesos aleatórios,0.25806079780649666,0.07941345709263388,0.6371180307188901

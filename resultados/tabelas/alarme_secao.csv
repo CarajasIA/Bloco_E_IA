@@ -1,0 +1,3 @@
+rede,limiar χ² (p95 validação),alarmes (de 81),erro mediano sem alarme,erro mediano com alarme,Spearman χ² × erro
+CNN + física ajustada,1.6585441066227846,2,0.05262036549943862,0.3485330120737383,0.4227190605239386
+ensemble profundo ajustado (média),12.807012404244418,0,0.030727692183948354,,0.6979448961156277

@@ -1,0 +1,8 @@
+,RMSE mediano,melhor que inv. padrão,iterações (mediana)
+semi-espaço,0.286,5/30,
+CNN 1D + física (genérica),0.13,19/30,
+inversão padrão,0.124,—,8.5
+rede → inversão (genérica),0.108,20/30,3.0
+CNN 1D + física (ajustada),0.085,24/30,
+rede ajustada → inversão,0.09,24/30,1.0
+ensemble profundo (ajustado),0.082,28/30,
