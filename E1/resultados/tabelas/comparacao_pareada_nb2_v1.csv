@@ -1,0 +1,5 @@
+Comparação,Δ F1 macro,A favor,p (t pareado)
+RF: contexto - base,"+0,095",5 de 5,"0,001"
+XGBoost: contexto - base,"+0,139",5 de 5,"0,001"
+XGBoost - RF (base),"-0,026",1 de 5,"0,030"
+XGBoost - RF (com contexto),"+0,018",5 de 5,"0,039"

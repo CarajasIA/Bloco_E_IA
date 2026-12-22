@@ -1,0 +1,11 @@
+Resultado,Valor
+"RF só com o valor da célula, divisão aleatória (NB2 v2)","0,906"
+"RF só com o valor da célula, teste por blocos (NB2 v2)","0,385"
+"XGBoost com contexto espacial (NB2 v2, hold-out)","0,525"
+Ganho do contexto no F1 macro (RF; XGBoost),"+0,120; +0,165"
+"Conjunto CNN (média de 3 sementes) + XGBoost (NB2 v2, hold-out; IC 95%)","0,579 (0,504–0,669)"
+"Mesmo tipo de conjunto, média das 5 dobras (NB2 v1)","0,546 ± 0,031"
+Atributos tratados contra brutos (NB2 v2),"0,525 contra 0,511 (empate)"
+"Entropia como detector de erro (AUROC, NB2 v2; NB2 v1)","0,776; 0,719"
+Erro do XGBoost a menos de 250 m de um contato; a mais de 4 km (NB2 v1),65%; 30%
+"Classes melhor e pior previstas (NB2 v2, conjunto)","VUL_IRIRI 0,815; SUPRACRUSTAIS_ARQ 0,290"

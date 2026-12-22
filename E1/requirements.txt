@@ -1,0 +1,9 @@
+# Bibliotecas usadas pelos notebooks e scripts do bloco E1 (versões não fixadas)
+numpy
+scipy
+matplotlib
+scikit-learn
+umap-learn
+xgboost
+torch
+pyproj      # só para confirmar_crs.py

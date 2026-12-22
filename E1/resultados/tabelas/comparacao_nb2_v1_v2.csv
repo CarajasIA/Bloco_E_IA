@@ -1,0 +1,11 @@
+Aspecto,NB2 v1,NB2 v2
+Divisão,5 dobras espaciais (blocos de 20 km),Um hold-out por blocos: 80% treino e 20% teste
+Faixa de exclusão,"2 km, depois 4 km",4 km
+Amostra de treino,até 100.000 células por dobra,Toda a divisão de treino (641.953 células)
+Atributos,9 atributos e BOUGRES,8 atributos (sem CTCOR e TILT) pela relevância
+Valores anômalos,Não tratados,Winsorização e troca de picos (etapa 4c)
+Incerteza,Entropia e ROC,"Entropia, ECE, Brier, log-loss e tabela de cobertura"
+Explicabilidade,Permutação em grupos,Consenso de 5 medidas e SHAP por classe
+CNN,1 semente e depois 3 sementes,3 sementes e conjunto
+Intervalos de confiança,Desvio entre dobras,Bootstrap por blocos (300 sorteios)
+Organização,Uma célula por etapa (19 etapas),Uma célula por etapa (9 etapas); saídas para E3
